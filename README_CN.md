@@ -42,3 +42,18 @@ conda env create -f environment.yml
 conda activate telegram
 python media_downloader.py
 ```
+
+## 本地打包和上传
+
+以下命令分别运行，通过本地文件衔接。打包支持任意普通文件，保留相对路径。输出目录须位于源目录之外且尚不存在。
+
+```powershell
+python pack_files.py downloads --output packed
+python pack_files.py downloads --output archives --compress
+python pack_files.py downloads --output archives-and-folders --compress --keep-folders
+python upload_files.py archives --chat "@your_channel" --zip-only
+```
+
+`--compress` 为每组创建独立 ZIP，校验全部归档后删除生成的分组副本。`--keep-folders` 保留分组副本。源文件不受影响。分组与上传文件的大小必须严格小于 2,000,000,000 字节，压缩模式计算 ZIP 开销。打包会报告分组数、下界和是否已证明组数最少。
+
+上传接受单个文件或目录。从项目目录运行时，上传复用 `config.yaml` 和 `sessions/media_downloader.session`，需要用户账号有频道发帖权限。`--chat` 可以使用 `@username` 或数字聊天 ID。目录默认递归上传，加 `--zip-only` 仅上传 ZIP。收到发送未确认的报告时，先检查频道中是否已经收到该文件，再用单文件命令补发。
