@@ -40,14 +40,14 @@ git clone https://github.com/xizi2333/telegram_media_downloader.git
 cd telegram_media_downloader
 conda env create -f environment.yml
 conda activate telegram
-python media_downloader.py
 ```
 
-## 本地打包和上传
+## 下载、打包和上传
 
 以下命令分别运行，通过本地文件衔接。打包支持任意普通文件，保留相对路径。输出目录须位于源目录之外且尚不存在。
 
 ```powershell
+python media_downloader.py
 python pack_files.py downloads --output packed
 python pack_files.py downloads --output archives --compress
 python pack_files.py downloads --output archives-and-folders --compress --keep-folders
